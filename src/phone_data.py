@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import csv
 
 import numpy as np
 import pandas as pd
@@ -60,7 +61,18 @@ def load_phone_data(path: str | Path) -> pd.DataFrame:
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(f"Phone dataset not found: {path}")
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        header = next(csv.reader(handle), [])
+    normalized = [str(name).strip() for name in header]
+    if not normalized or any(not name for name in normalized):
+        raise ValueError("Phone dataset contains blank column names.")
+    if len(normalized) != len(set(normalized)):
+        duplicates = sorted({name for name in normalized if normalized.count(name) > 1})
+        raise ValueError(
+            f"Phone dataset contains duplicate column names after trimming: {duplicates}"
+        )
     frame = pd.read_csv(path)
+    frame.columns = [str(column).strip() for column in frame.columns]
     validate_phone_data(frame)
     return frame
 
