@@ -182,3 +182,33 @@ def test_binary_values_are_case_and_whitespace_tolerant():
     frame = load_data()
     frame.loc[0, "Blue"] = " YES "
     assert validate_phone_data(frame) is frame
+
+
+def test_loader_rejects_duplicate_raw_csv_headers(tmp_path):
+    path = tmp_path / "duplicate_headers.csv"
+    path.write_text(
+        "PID,Blue, Wi_Fi ,Wi_Fi,Tch_Scr,Ext_Mem,Px_h,Px_w,Scr_h,Scr_w,PC,FC,Int_Mem,Bty_Pwr,RAM,Depth,Weight,Price\\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="duplicate column names after trimming"):
+        load_phone_data(path)
+
+
+def test_loader_rejects_blank_raw_csv_headers(tmp_path):
+    path = tmp_path / "blank_header.csv"
+    path.write_text(
+        ",Blue,Wi_Fi,Tch_Scr,Ext_Mem,Px_h,Px_w,Scr_h,Scr_w,PC,FC,Int_Mem,Bty_Pwr,RAM,Depth,Weight,Price\\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="blank column names"):
+        load_phone_data(path)
+
+
+def test_loader_trims_whitespace_from_valid_csv_headers(tmp_path):
+    frame = load_data()
+    frame.columns = [f" {column} " for column in frame.columns]
+    path = tmp_path / "whitespace_headers.csv"
+    frame.to_csv(path, index=False)
+    loaded = load_phone_data(path)
+    assert loaded.columns.tolist() == EXPECTED_COLUMNS
+    assert loaded.shape == (50, 17)
