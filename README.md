@@ -1,5 +1,10 @@
 # Mobile Phone Specifications Analysis
 
+## GitHub Actions
+
+[![CI](https://github.com/krishankantpandey359-droid/Telecom-Data-Science-Project/actions/workflows/project-checks.yml/badge.svg?branch=main)](https://github.com/krishankantpandey359-droid/Telecom-Data-Science-Project/actions/workflows/project-checks.yml)
+
+
 Python-based exploratory analysis of smartphone product specifications and listed prices. The repository contains two separate datasets and analysis tracks. They are not merged.
 
 ## Track 1: Original notebook exercise
@@ -55,7 +60,3 @@ GitHub Actions runs the Track 1 dataset tests, validates all 758 rows in Track 2
 ## Author
 
 Srishti Pandey, MCA Data Science
-
-## Latest GitHub Actions validation
-
-Latest successful main-branch workflow run verified on 26 November 2026: [GitHub Actions run #45801779316](https://github.com/krishankantpandey359-droid/Telecom-Data-Science-Project/actions/runs/45801779316). This confirms the configured automated checks, not every manual or deployment feature.
