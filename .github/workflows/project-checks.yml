@@ -11,8 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Install notebook dependencies
@@ -38,7 +38,7 @@ jobs:
           print(f'Executed {len(cells)} non-empty code cells without errors.')
           PY
       - name: Preserve executed notebook as a build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: telecom-executed-notebook
           path: executed_telecom.ipynb
