@@ -1,15 +1,19 @@
 name: Notebook end-to-end checks
+
 on:
   push:
     branches: ["main", "audit/**"]
   pull_request:
+
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   execute:
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -28,14 +32,14 @@ jobs:
           python - <<'PY'
           import nbformat
           from pathlib import Path
-          executed = next(Path('.').glob('executed_*.ipynb'))
+          executed = Path("executed_telecom.ipynb")
           nb = nbformat.read(executed, as_version=4)
-          cells = [c for c in nb.cells if c.cell_type == 'code' and c.source.strip()]
+          cells = [c for c in nb.cells if c.cell_type == "code" and c.source.strip()]
           assert cells and all(c.execution_count is not None for c in cells)
-          errors = [(i,o.ename,o.evalue) for i,c in enumerate(nb.cells) if c.cell_type == 'code' for o in c.get('outputs',[]) if o.output_type == 'error']
+          errors = [(i, o.ename, o.evalue) for i, c in enumerate(nb.cells) if c.cell_type == "code" for o in c.get("outputs", []) if o.output_type == "error"]
           assert not errors, errors
-          assert any(o.output_type in {'display_data','execute_result'} for c in cells for o in c.get('outputs',[])), 'No rendered outputs'
-          print(f'Executed {len(cells)} non-empty code cells without errors.')
+          assert any(o.output_type in {"display_data", "execute_result"} for c in cells for o in c.get("outputs", [])), "No rendered outputs"
+          print(f"Executed {len(cells)} non-empty code cells without errors.")
           PY
       - name: Preserve executed notebook as a build artifact
         uses: actions/upload-artifact@v6
@@ -45,10 +49,22 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  commit-executed-notebook:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: execute
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download verified notebook artifact
+        uses: actions/download-artifact@v6
+        with:
+          name: telecom-executed-notebook
+          path: verified-artifact
       - name: Commit executed notebook outputs to main
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          cp "executed_telecom.ipynb" "Telecom_Data_Science_Project_COMPLETE (1).ipynb"
+          cp verified-artifact/executed_telecom.ipynb "Telecom_Data_Science_Project_COMPLETE (1).ipynb"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "Telecom_Data_Science_Project_COMPLETE (1).ipynb"
