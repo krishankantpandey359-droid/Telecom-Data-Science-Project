@@ -56,6 +56,6 @@ GitHub Actions runs the Track 1 dataset tests, validates all 758 rows in Track 2
 
 Srishti Pandey, MCA Data Science
 
-## Latest GitHub Actions validation
+## GitHub Actions validation
 
-Latest successful main-branch GitHub Actions run verified on 5 December 2026: [run #47532854375](https://github.com/krishankantpandey359-droid/Telecom-Data-Science-Project/actions/runs/47532854375). This confirms the configured automated checks for that commit, not every manual or deployment feature.
+Check the [GitHub Actions workflow history](https://github.com/krishankantpandey359-droid/Telecom-Data-Science-Project/actions/workflows/project-checks.yml) for the latest run and its commit. A successful run confirms only the configured automated checks for that commit, not every manual or deployment feature.
