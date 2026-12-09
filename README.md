@@ -1,6 +1,6 @@
 # Mobile Phone Specifications Analysis
 
-Python-based exploratory analysis of smartphone product specifications and listed prices. The repository contains two separate datasets and analysis tracks. They are not merged.
+Python 3.11-based exploratory analysis of smartphone product specifications and listed prices. CI and local installs use the same exact direct package versions from `requirements.txt`. The repository contains two separate datasets and analysis tracks. They are not merged.
 
 ## Track 1: Original notebook exercise
 
