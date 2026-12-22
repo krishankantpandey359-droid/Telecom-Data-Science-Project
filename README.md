@@ -11,6 +11,8 @@ Python 3.11-based exploratory analysis of smartphone product specifications and 
 
 This is a small product-specification exercise. It contains no telecom subscribers, billing records, usage history or churn labels. It must not be presented as telecom customer analytics or churn prediction.
 
+The repository name is historical and does not describe the current subject. The project is smartphone specifications analysis. Its 50 × 17 Track 1 sample is also used by the companion [Statistics Module Assignment](https://github.com/krishankantpandey359-droid/Statistics-Module-Assignment). These are two different learning workflows over the same small sample, not two independent datasets or independent market studies.
+
 ## Track 2: Supplementary India smartphone dataset
 
 - File: `data/raw/smartphones_india_cleaned.csv`
